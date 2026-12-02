@@ -1,3 +1,4 @@
+#pragma once //중복 방지 헤더가드
 #include "student.h"
 
 namespace yjy2372032
@@ -7,7 +8,7 @@ namespace yjy2372032
         std::string major;
         void testMajor()
         {
-            if (major[0] >= '0' && major[0] <='9') //'0'~'9' 학과 이름의 string자리에 숫자가 들어오면 invalid
+            if (major[0] >= '0' && major[0] <='9') 
             {
                 std::cout << "Invalid major\n";
                 std::exit(1);
@@ -17,27 +18,28 @@ namespace yjy2372032
         public:
             studentUniversity(const std::string& n = "no name yet",
             int d = 1234567, int s = 0, const std::string& m = "no major yet")
-            : student{n,d,s}, major{m} //student, major생성자 추가
+            : student{n,d,s}, major{m} 
             {
                 testMajor();
             }
-            const std::string& getMajor() const {return major;} //reference로 접근함수
+            const std::string& getMajor() const {return major;} 
             void setMajor(const std::string& m){major=m ;testMajor();}
-            void print(std::ostream& os = std::cout) const //print함수 재정의
+            //클래스3.h: print함수를 가상으로 
+            virtual void print(std::ostream& os = std::cout) const override  
             {
-                student::print(os); //student에 있는 print함수 호출
+                student::print(os); 
                 os << "Major:" << major << '\n';
             }
-            //출력연산자 오버로딩 *reference 빼먹지 않기
+           
             friend std::ostream& operator<<(std::ostream& os, const studentUniversity& s)
             {
                 s.print(os);
                 return os;
             }
-            //입력연산자 오버로딩 
+            
             friend std::istream& operator>> (std::istream& is, studentUniversity& s)
             {
-                is >> static_cast<student&>(s); //student형식으로 입력연산자 불러옴 name, id, score, grade, major입력
+                is >> static_cast<student&>(s);
                 std::cout << "Enter major:";
                 is >> s.major; s.testMajor();
                 return is;

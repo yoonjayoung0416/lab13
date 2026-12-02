@@ -1,13 +1,12 @@
 #pragma once
 #include <string>
 #include <iostream>
-//#include <cstdlib> exit()때문에 필요
 
 namespace yjy2372032
 {
     class student 
 	{
-	//private을 protected로 바꿈 //얘를 상속받는 애(studentUniversity)가 생김
+	
 	protected:
 		std::string name{};
 		int id{};
@@ -39,21 +38,20 @@ namespace yjy2372032
     }
 
 public:
-// 2. 클래스1.h: 지난 실습에서 사용한 클래스에 다음을 변경 
-
+//lab13가 student.h에서 사용하는 코드는 생성자 뿐
 	student(const std::string& n = "no name yet", int d = 1234567, int s = 0 ) 
     : name{n}, id{d}, score{s} {
 		testId(); testScore(); calGrade();
 	}
-//student s; s.input(); // -input: 매개변수를 std::istream&로, 기본값은 std::cin으로
+
 	void input(std::istream& is = std::cin)
-	{ //std::cin --> is
+	{
 		std::cout << "Enter name: "; std::getline(is >> std::ws, name);
 		std::cout << "Enter id: ";   is >> id; testId();
 		std::cout << "Enter score: ";is >> score; testScore();
         calGrade();
-	}
-	// -입력연산자>>: input함수를 이용
+	} //
+
 	friend std::istream& operator>>(std::istream& is, student& s)
 	{
 		s.input(is);
@@ -65,15 +63,14 @@ public:
 	void setScore(int s){score = s; testScore();}
 	void setGrade(char g){grade = g;}
 	
-// -print: 매개변수를 std::ostream&로, 기본값은 std::cout으로
-// 공백채움문자설정과 출력폭설정으로 변경하기
-	void print(std::ostream& os = std::cout) const 
-	{//std::cout -->os
+	//print함수를 가상으로
+	virtual void print(std::ostream& os = std::cout) const 
+	{
 		os << name << "(" << id << "):";
 		os.width(3); os.fill('0');
 		os << score << "(" << grade << ")\n";
 	}
-// -출력연산자<<: print함수를 이용
+
 	friend std::ostream& operator<<(std::ostream& os, const student& s) 
 	{
 		s.print(os);
@@ -104,8 +101,8 @@ public:
 	friend int operator+(const student& s1, const student& s2) 
 	{ 
 		return s1.score + s2.score;}
-	
-
+	//가상소멸자
+		virtual ~student(){}
 };
 
 }
